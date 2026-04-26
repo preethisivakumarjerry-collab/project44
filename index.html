@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Filters</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Bootstrap -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+  <style>
+    body {
+      background: linear-gradient(135deg, #eef2ff, #f0f9ff);
+      padding: 40px;
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+    }
+
+    h2 {
+      margin-bottom: 30px;
+      font-weight: bold;
+      animation: fadeIn 1.2s ease-in-out;
+    }
+
+    .gallery {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 20px;
+    }
+
+    /* CARD */
+    .card-img {
+      background: #fff;
+      padding: 15px;
+      border-radius: 15px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+      transition: 0.4s;
+      width: 260px;
+      opacity: 0;
+      transform: translateY(40px);
+    }
+
+    .card-img.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .card-img:hover {
+      transform: translateY(-8px) scale(1.03);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    img {
+      width: 100%;
+      border-radius: 10px;
+      transition: 0.5s;
+    }
+
+    h5 {
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    /* FILTERS */
+    .grayscale img { filter: grayscale(100%); }
+    .blur img { filter: blur(3px); }
+    .brightness img { filter: brightness(150%); }
+    .contrast img { filter: contrast(200%); }
+    .sepia img { filter: sepia(100%); }
+    .invert img { filter: invert(100%); }
+    .hue img { filter: hue-rotate(180deg); }
+    .saturate img { filter: saturate(200%); }
+    .opacity img { filter: opacity(50%); }
+    .shadow img { filter: drop-shadow(5px 5px 10px gray); }
+
+    /* HOVER EFFECT */
+    .hover-effect img {
+      filter: grayscale(100%);
+    }
+
+    .hover-effect img:hover {
+      filter: none;
+      transform: scale(1.1);
+    }
+
+    /* TEXT ANIMATION */
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+  </style>
+</head>
+
+<body>
+
+<h2>Filters</h2>
+
+<div class="gallery">
+
+  <div class="card-img">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Normal</h5>
+  </div>
+
+  <div class="card-img grayscale">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Grayscale</h5>
+  </div>
+
+  <div class="card-img blur">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Blur</h5>
+  </div>
+
+  <div class="card-img brightness">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Brightness</h5>
+  </div>
+
+  <div class="card-img contrast">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Contrast</h5>
+  </div>
+
+  <div class="card-img sepia">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Sepia</h5>
+  </div>
+
+  <div class="card-img invert">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Invert</h5>
+  </div>
+
+  <div class="card-img hue">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Hue Rotate</h5>
+  </div>
+
+  <div class="card-img saturate">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Saturate</h5>
+  </div>
+
+  <div class="card-img opacity">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Opacity</h5>
+  </div>
+
+  <div class="card-img shadow">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Drop Shadow</h5>
+  </div>
+
+  <div class="card-img hover-effect">
+    <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb">
+    <h5>Hover Effect</h5>
+  </div>
+
+</div>
+
+<!-- SCROLL ANIMATION -->
+<script>
+  const cards = document.querySelectorAll('.card-img');
+
+  window.addEventListener('scroll', () => {
+    cards.forEach(card => {
+      const top = card.getBoundingClientRect().top;
+      const screenHeight = window.innerHeight;
+
+      if (top < screenHeight - 100) {
+        card.classList.add('show');
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
